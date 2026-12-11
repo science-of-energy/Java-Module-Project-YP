@@ -57,22 +57,7 @@ public class Main {
     }
 }
 
-class Car {
-    private final String name;
-    private final int speed;
-
-    public Car(String name, int speed) {
-        this.name = name;
-        this.speed = speed;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public int getSpeed() {
-        return speed;
-    }
+record Car(String name, int speed) { // почему то требует так
 }
 class Race {
     private String leaderName = "";
@@ -80,11 +65,11 @@ class Race {
 
     public void setNewLeader(Car car) {
 
-        int distance = car.getSpeed()*24;
+        int distance = car.speed()*24;
 
         if ( distance > leaderDistance) {
             leaderDistance = distance;
-            leaderName = car.getName();
+            leaderName = car.name();
             }
         }
 
